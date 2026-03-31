@@ -196,7 +196,7 @@ To keep track of which years have already been run and avoid duplication:
 | 2005 | | |
 | 2006 | | |
 | 2007 | | |
-| 2008 | | |
+| 2008 | Adam | :heavy_check_mark: |
 | 2009 | | |
 | 2010 | | |
 | 2011 | | |
