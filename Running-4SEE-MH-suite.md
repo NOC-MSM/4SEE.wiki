@@ -140,7 +140,9 @@ cylc tui u-{suite_id}
  
 And continue monitoring the status of your run using the TUI. 
 
-### Manually release after 1 month 
+<br />
+
+**Manually release after 1 month**
 
 The suite will automatically pause after one month. You will need to manually trigger it to run again using this command (on PUMA2): 
 
