@@ -179,7 +179,7 @@ It will tell you how much space you’re using and your limit.
 
 ***
  
-
+<!-- 
 ## List of years  
 
 To keep track of which years have already been run and avoid duplication:
@@ -211,5 +211,5 @@ To keep track of which years have already been run and avoid duplication:
 | 2013 | | |
 | 2014 | | |
 | 2015 | Bablu  | :heavy_check_mark: |
-
+-->
  
