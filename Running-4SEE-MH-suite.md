@@ -99,6 +99,13 @@ This will locate the 4 restarts (ocean, iceberg, sea ice, atmosphere) e.g.:
 
 [[https://github.com/NOC-MSM/4SEE/blob/main/images/wiki/MH_howto3.png]]
 
+> **Note:**
+> For ensembles starting on November 1st change the month in the regular expression to 11:
+>
+> ```
+> grep -rni "1993.*11.*01" * 
+> ```
+
 Open the two rose-app.conf files that appear and update the years of all 4 restarts. 
 
 The suite is now ready to run. 
