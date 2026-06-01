@@ -126,6 +126,13 @@ export CYLC_VERSION=8
 
 This line can be added to your .bashrc file so that it automatically gets set when you log in. 
 
+<br />
+
+> **Note:**
+> For ensemble members it is also necessary to edit `app/um/rose-app.conf` and change the `ENS_MEMBER` as appropriate.
+
+<br />
+
 Once Cylc8 is enabled, run the command (from PUMA2): 
 
 ```
