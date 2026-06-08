@@ -159,6 +159,26 @@ cylc release u-{suite_id}/run1 --all
 
 This is assuming this is the first time you ran that suite (i.e. run1). If it’s been run before, then check which run number it is (the cylc tui tells you this) and put the relevant number. 
 
+> **Note:**
+> For suites set up to run ensemble members the automatic pause has been removed. Suites should run the full 4-month integration without any further intervention.
+
+Additional ensemble members may be run simultaneously by editing the `ENS_MEMBER=N` in the `rose-suite.conf`, incrementing `N` and resubmitting: 
+
+```
+cylc vip u-{suite_id} 
+```
+
+Cylc will launch a new run and inform you that, e.g.:
+
+```
+NOTE: 2 runs of "u-dz877" are already active:
+  ▶ u-dz877/run1 puma2.archer2.ac.uk:43142 4100069
+  ▶ u-dz877/run2 puma2.archer2.ac.uk:43017 4127528
+```
+
+To monitor your running instances you will need to specify which run when submitting `cylc tui`, e.g.: `cylc tui u-dy252/run1`.
+
+
 </details>
 
 ***
@@ -171,8 +191,11 @@ The output of the runs can be found on ARCHER2 in a path like this:
 ```
 /work/n02/n02/{your_username}/cylc-run/u-{suite_id}/run1/share/cycle/ 
 ```
- 
-NOTE: The suite originally “pruned” output every 6 months - basically deleting the oldest output so that only the most recent 6 months of data is stored, and pruning restart files up to 3 months. To avoid data loss I have increased both of these to 12 months. But if for some reason you’re running more than 12 months (shouldn’t be needed for 4SEE), make sure to have the data moved off ARCHER2 or it will be lost! 
+
+The output is written to the NVME scratch disk, which is not limited by your /work quota. However, the scratch disk has been known to fill up and cause job failures so proactively moving output to JASMIN and archiving to NLDS is recommended.
+
+> **Note:**
+> The suite originally “pruned” output every 6 months - deleting the oldest output so that only the most recent 6 months of data is stored, and pruning restart files up to 3 months. To avoid data loss both of these have been increased to 12 months. If for some reason you’re running more than 12 months (shouldn’t be needed for 4SEE), make sure to have the data moved off ARCHER2 or it will be lost! 
 
 Conversely, if you are running out of space on your work directory on ARCHER2, you may need to manually move and delete files more frequently than every 12 months. We can adjust these settings once automatic archiving has been set up. If needed though, these settings can be changed in “Housekeeping” in the Rose GUI. 
 
