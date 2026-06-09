@@ -34,7 +34,7 @@ To copy the suite for creating November restarts:
 rosie copy u-dx896 
 ```
 
-or to copy the suite set up for running the ensembles:
+or to copy the suite set up **for running the ensembles**:
 
 ```
 rosie copy u-dy890 
@@ -63,7 +63,7 @@ In it, type u-dx896 and press Enter. Right click on the suite and select “Copy
 
 Now you should have a local version of the suite under a new suite-id.  
 
-** Change the archer2 id in ‘user account for HPC tasks’ in Suite conf >Project Accounting ** 
+**Change the archer2 id in ‘user account for HPC tasks’ in Suite conf >Project Accounting** 
 
 </details>
 
@@ -79,7 +79,7 @@ Before running it, you’ll need to change the run year and restart files. This 
 
 Firstly to change the run year, lets do this with the Rose GUI. Either double click your new suite or right click and select “Edit Suite”.  
 
-Then from the left-hand column, click the arrow beside “suite conf” and navigate to “Run Initialisation and Cycling”. Here you can change the year from the default 1993 to another year between 1994 and 2015 – see below for list of years that are being/have been run. 
+Then from the left-hand column, click the arrow beside “suite conf” and navigate to “Run Initialisation and Cycling”. Here you can change the year from the default 1993 to another year between 1994 and 2016 – [see this spreadsheet to see which years and ensemble members still need to be run](https://nocacuk-my.sharepoint.com/:x:/g/personal/atb299_noc_ac_uk/IQBjkvDJh31FTph9pu1vcft1AQk048yDeAnjQdihf9ssZhk?e=1l6dMZ&wdExp=TEAMS-TREATMENT&web=1&isSPOFile=1&ovuser=b8fab1d4-ed23-4180-9900-2d2a7880e9ba%2Cambwal%40noc.ac.uk&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI1MC8yNjA0MDQwMTcxMCIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D&linkOpenTime=1780912871021). 
 
 Next, the restart files need to be changed to reflect this new start year. This can be done in the Rose GUI or via the command line. 
 
@@ -161,6 +161,9 @@ And continue monitoring the status of your run using the TUI.
 
 **Manually release after 1 month**
 
+> **Note:**
+> For suites set up to run ensemble members the automatic pause has been removed. Suites should run the full 4-month integration without any further intervention.
+
 The suite will automatically pause after one month. You will need to manually trigger it to run again using this command (on PUMA2): 
 
 ```
@@ -168,9 +171,6 @@ cylc release u-{suite_id}/run1 --all
 ```
 
 This is assuming this is the first time you ran that suite (i.e. run1). If it’s been run before, then check which run number it is (the cylc tui tells you this) and put the relevant number. 
-
-> **Note:**
-> For suites set up to run ensemble members the automatic pause has been removed. Suites should run the full 4-month integration without any further intervention.
 
 Additional ensemble members may be run simultaneously by editing the `ENS_MEMBER=N` in the `rose-suite.conf`, incrementing `N` and resubmitting: 
 
@@ -196,6 +196,17 @@ alias qss='squeue -u <username> -o "%.18i %.9P %.8j %.8u %.20S %.2t %.10M %.6D %
 ```
 
 
+### If a job fails during a run
+Sometimes a particular job that is part of the Cylc workflow will fail, and you will not want to restart the entire suite to fix it. You can easily _retrigger_ the job using the Cylc tui.
+For example, below the job **coupled** has failed (indicated by the red box).
+
+<img src="https://github.com/NOC-MSM/4SEE/blob/main/images/wiki/MH_howto4.png" width="400">
+
+Navigate using arrows to the failed job and press enter. The following box will appear with a list of options. Using the down arrow, navigate to the very bottom of the list to **trigger** and press enter.
+
+<img src="https://github.com/NOC-MSM/4SEE/blob/main/images/wiki/MH_howto5.png" width="400">
+
+This will resubmit that specific job to the queue and it will hopefully run normally. Note that you should check *why* the job failed first by checking the job.err file in case the error needs to be acted on. This method is particularly useful if the job failed because it ran out of time or there was a node failure for example.
 
 </details>
 
