@@ -38,6 +38,12 @@ Make sure to use all lower case for the owner=... in the commit message. Then ed
 ARCHER2_USERNAME='your_archer2_username'
 ```
 
+To copy the suite set up for running the ensembles:
+
+```
+rosie copy u-dy890 
+```
+
 
  **2) Using the Rose GUI:**
 
@@ -49,7 +55,7 @@ rosie go &
 There is a search bar on the GUI beside a house symbol:  
 [[https://github.com/NOC-MSM/4SEE/blob/main/images/wiki/MH_howto1.png]]
 
-In it, type u-dx896 and press Enter. Right click on the suite and select “Copy suite”. Note that the search results will show up multiple suites (including copies of this suite), so make sure it’s definitely u-dx896. 
+In it, type u-dx896 and press Enter. Right click on the suite and select “Copy suite”. Note that the search results will show up multiple suites (including copies of this suite), so make sure it’s definitely u-dx896. For ensemble simulations select the suite u-dy890.
 
 Now you should have a local version of the suite under a new suite-id.  
 
