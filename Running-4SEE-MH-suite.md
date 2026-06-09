@@ -189,6 +189,14 @@ NOTE: 2 runs of "u-dz877" are already active:
 To monitor your running instances you will need to specify which run when submitting `cylc tui`, e.g.: `cylc tui u-dy252/run1`.
 
 
+A lighter touch way to monitor all the jobs is to define an alias in your .bashrc on Archer2 (not Puma):
+
+```
+alias qss='squeue -u <username> -o "%.18i %.9P %.8j %.8u %.20S %.2t %.10M %.6D %R"'
+```
+
+
+
 </details>
 
 ***
