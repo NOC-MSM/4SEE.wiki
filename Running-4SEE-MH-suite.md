@@ -28,8 +28,16 @@ This can be done either from the command line (1) or from rose (2):
 
  **1) Command line:**
 
+To copy the suite for creating November restarts:
+
 ```
 rosie copy u-dx896 
+```
+
+or to copy the suite set up for running the ensembles:
+
+```
+rosie copy u-dy890 
 ```
 
 Make sure to use all lower case for the owner=... in the commit message. Then edit `rose-suite.conf`, find and update the following line: 
@@ -38,11 +46,7 @@ Make sure to use all lower case for the owner=... in the commit message. Then ed
 ARCHER2_USERNAME='your_archer2_username'
 ```
 
-To copy the suite set up for running the ensembles:
 
-```
-rosie copy u-dy890 
-```
 
 
  **2) Using the Rose GUI:**
