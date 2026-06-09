@@ -197,6 +197,9 @@ alias qss='squeue -u <username> -o "%.18i %.9P %.8j %.8u %.20S %.2t %.10M %.6D %
 
 
 ### If a job fails during a run
+
+**Re-trigger job**
+
 Sometimes a particular job that is part of the Cylc workflow will fail, and you will not want to restart the entire suite to fix it. You can easily _retrigger_ the job using the Cylc tui.
 For example, below the job **coupled** has failed (indicated by the red box).
 
@@ -207,6 +210,15 @@ Navigate using arrows to the failed job and press enter. The following box will 
 <img src="https://github.com/NOC-MSM/4SEE/blob/main/images/wiki/MH_howto5.png" width="400">
 
 This will resubmit that specific job to the queue and it will hopefully run normally. Note that you should check *why* the job failed first by checking the job.err file in case the error needs to be acted on. This method is particularly useful if the job failed because it ran out of time or there was a node failure for example.
+
+**If job needs to be edited to solve problem**
+
+In some cases, simply re-triggering won't be enough. You may need to make changes to the job and then update the Cylc workflow to pick up and run with these changes. This can all be done _without_ rerunning the suite.
+
+Firstly, make the necessary changes to the suite using the Rose GUI or command line. Then, launch the Cylc TUI for the specific suite and run.
+
+In the TUI, directory under your username is the suite name and run number e.g. u-dy890/run5. Use the down arrow to navigate to this and press enter. From the options that appear, select "reinstall-reload". This copies the changes from your roses/ directory to the cylc-run/ directory, then updates the running suite with these changes. You can now re-trigger the failed task as above.
+
 
 </details>
 
