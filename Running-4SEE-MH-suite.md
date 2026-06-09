@@ -139,7 +139,7 @@ This line can be added to your .bashrc file so that it automatically gets set wh
 <br />
 
 > **Note:**
-> For ensemble members it is also necessary to edit `app/um/rose-app.conf` and change the `ENS_MEMBER` as appropriate.
+> For ensemble members it is also necessary to edit `rose-suite.conf` and change the `ENS_MEMBER` as appropriate.
 
 <br />
 
