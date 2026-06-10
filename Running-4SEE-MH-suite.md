@@ -251,7 +251,58 @@ It will tell you how much space you’re using and your limit.
 </details>
 
 ***
+
+
  
+<details>
+<summary><strong> Globus data transfer to JASMIN </strong></summary>
+
+I recommend setting up the command line interface for Globus by following [this JASMIN page](https://help.jasmin.ac.uk/docs/data-transfer/globus-command-line-interface/#initial-setup). This can be done on your laptop - data will not be transferred via the system the CLI is set up on.
+
+On JASMIN, set up a folder on scratch to receive your data: 
+
+```
+mkdir -p /work/scratch-pw5/<jasmin-username>/nerc_4see
+```
+
+Once a simulation has completed data can be transferred using the Globus CLI:
+
+```
+globus transfer $a2c:/work/n02/n02/<archer2-username>/cylc-run/<suite-id>/runN/share/cycle/ $jdc:/work/scratch-pw5/<jasmin-username>/nerc_4see/YYYY/runN
+```
+> **Note:**
+> Approximately once per month you will be asked to authenticate your connections to both Archer2 and JASMIN. The command above will tell you if this is the case and you can simply follow the instructions when they appear. For example:
+> 
+> The resource you are trying to access requires you to re-authenticate.
+> message: Session reauthentication required (Globus Transfer)
+> 
+> Please run:
+> 
+>     globus session update safe.archer2.ac.uk
+> 
+> to re-authenticate with the required identities.
+
+This will transfer the output of the simulation to JASMIN scratch space. 
+
+> **Important:**
+>  Both the Archer2 scratch space that the data are written to and the JASMIN scratch space the data are transferred to are temporary storage.
+> 
+> <strong> Files will be automatically deleted after 28 days! </strong>
+
+Once files have been successfully transferred, promptly write the files into the [NLDS](https://github.com/NOC-MSM/4SEE/wiki/Transferring-data-to-JASMIN-NLDS) to avoid data loss. 
+
+Finally, move the daily ocean and atmosphere files to the nerc_4see GWS:
+
+```
+mkdir -p /gws/ssde/j25b/nerc_4see/<jasmin-username>/MH_ensemble/YYYY/runN
+
+find . -name "*[oa]_*_day_*" -exec cp {} /gws/ssde/j25b/nerc_4see/<jasmin-username>/MH_ensemble/YYYY/runN +
+```
+
+</details>
+
+***
+
 <!-- 
 ## List of years  
 
