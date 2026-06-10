@@ -296,7 +296,7 @@ Finally, move the daily ocean and atmosphere files to the nerc_4see GWS:
 ```
 mkdir -p /gws/ssde/j25b/nerc_4see/<jasmin-username>/MH_ensemble/YYYY/runN
 
-find . -name "*[oa]_*_day_*" -exec cp {} /gws/ssde/j25b/nerc_4see/<jasmin-username>/MH_ensemble/YYYY/runN +
+find . -name "*[oa]_*_day_*" -exec cp {} /gws/ssde/j25b/nerc_4see/<jasmin-username>/MH_ensemble/YYYY/runN \;
 ```
 
 </details>
