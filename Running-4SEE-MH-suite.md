@@ -217,7 +217,7 @@ In some cases, simply re-triggering won't be enough. You may need to make change
 
 Firstly, make the necessary changes to the suite using the Rose GUI or command line. Then, launch the Cylc TUI for the specific suite and run.
 
-In the TUI, directory under your username is the suite name and run number e.g. u-dy890/run5. Use the down arrow to navigate to this and press enter. From the options that appear, select "reinstall-reload". This copies the changes from your roses/ directory to the cylc-run/ directory, then updates the running suite with these changes. You can now re-trigger the failed task as above.
+In the TUI, directly under your username is the suite name and run number e.g. u-dy890/run5. Use the down arrow to navigate to this and press enter. From the options that appear, select "reinstall-reload". This copies the changes from your roses/ directory to the cylc-run/ directory, then updates the running suite with these changes. You can now re-trigger the failed task as above.
 
 
 </details>
