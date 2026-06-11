@@ -303,37 +303,52 @@ find . -name "*[oa]_*_day_*" -exec cp {} /gws/ssde/j25b/nerc_4see/<jasmin-userna
 
 ***
 
-<!-- 
-## List of years  
+<details>
+<summary><strong> Quick reference </strong></summary>
+Once the workflow is set up:
 
-To keep track of which years have already been run and avoid duplication:
- - Add your name if you take a run. 
- - Please tick off the year when it’s completed. 
+<strong> 1) On PUMA </strong>
+```
+cd /home/n02/n02/ablaker/roses/<suite-id>
+vi rose-suite.conf
+```
+Edit `ENS_MEMBER=NN` as required, then submit the job:
 
-| Year | Owner   | Completed |
-|------|---------|-----------|
-| 1993 | Amber   | :heavy_check_mark: |
-| 1994 | Amber   | :heavy_check_mark: |
-| 1995 | Amber   | :heavy_check_mark: |
-| 1996 | Amber   | :heavy_check_mark: |
-| 1997 | Amber   | :heavy_check_mark: |
-| 1998 | Jeremy  | :heavy_check_mark: |
-| 1999 | Jeremy  | :heavy_check_mark: |
-| 2000 | Amber   | :heavy_check_mark: |
-| 2001 | | |
-| 2002 | | |
-| 2003 | | |
-| 2004 | | |
-| 2005 | | |
-| 2006 | | |
-| 2007 | | |
-| 2008 | Adam | :heavy_check_mark: |
-| 2009 | | |
-| 2010 | | |
-| 2011 | | |
-| 2012 | | |
-| 2013 | | |
-| 2014 | | |
-| 2015 | Bablu  | :heavy_check_mark: |
--->
- 
+```
+cylc vip <suite-id>
+```
+
+Monitor active runs using:
+
+```
+cylc tui <suite-id>/runNN
+```
+
+`<trigger>` any failed steps (happens occasionally, worth checking ~30 mins after initial submission).
+
+
+<strong> 2) On system set up with Globus CLI </strong>
+
+```
+globus transfer $a2c:/work/n02/n02/<archer-username>/cylc-run/<suite-id>/runNN/share/cycle/ $jdc:/work/scratch-pw5/<jasmin-username>/nerc_4see/YYYY/runNN
+```
+
+<strong> 3) On JASMIN </strong>
+
+Transfer (copy) daily files to nerc_4see GWS. This can be done with `/gws/ssde/j25b/nerc_4see/atb299/MH_ensemble/transfer_daily.sh` (take a copy and edit as appropriate).
+
+Archive to NLDS. This can be done with `/gws/ssde/j25b/nerc_4see/atb299/MH_ensemble/NLDS/list_put.sh` (take a copy and edit as appropriate).
+
+
+<strong> 4) On Archer2 </strong>
+
+Remove data from completed simulations. A single run is ~284 GB, so roughly 1 TB for 4. Monitor usage of `scratch (a2fs-nvme)` in Archer2-SAFE. If this fills up jobs will fail.
+
+
+
+
+
+
+</details>
+
+***
