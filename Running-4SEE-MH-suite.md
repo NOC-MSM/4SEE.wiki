@@ -211,6 +211,11 @@ Navigate using arrows to the failed job and press enter. The following box will 
 
 This will resubmit that specific job to the queue and it will hopefully run normally. Note that you should check *why* the job failed first by checking the job.err file in case the error needs to be acted on. This method is particularly useful if the job failed because it ran out of time or there was a node failure for example.
 
+> **Note:**
+> The fcm_make2_um step occasionally fails with this error in the `job.err`: 
+>   [FAIL] /work/n02/n02/ablaker/cylc-run/u-dz877/run19/share/fcm_make_um/fcm-make2.lock: lock exists at the destination
+> That folder can be removed (`rm -fr ...`) and the step triggered again.
+
 **If job needs to be edited to solve problem**
 
 In some cases, simply re-triggering won't be enough. You may need to make changes to the job and then update the Cylc workflow to pick up and run with these changes. This can all be done _without_ rerunning the suite.
