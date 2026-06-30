@@ -347,11 +347,9 @@ Archive to NLDS. This can be done with `/gws/ssde/j25b/nerc_4see/atb299/MH_ensem
 
 <strong> 4) On Archer2 </strong>
 
-Remove data from completed simulations. A single run is ~284 GB, so roughly 1 TB for 4. Monitor usage of `scratch (a2fs-nvme)` in Archer2-SAFE. If this fills up jobs will fail.
+Remove data from completed simulations. A single run is ~284 GB, so roughly 1 TB for 4, but each job also contains other data such as uncombined restart files for use during runtime, so they are typically closer to 400 GB. Monitor usage of `scratch (a2fs-nvme)` in Archer2-SAFE. If this fills up jobs will fail.
 
-
-
-
+Completed suites, or suites that are no longer required, can be removed using `cylc clean`. This command accepts wildcards, so for example `cylc clean <suite-id>/run?` will remove run[0..9], whilst `cylc clean <suite-id>` will attempt to remove all runs of that suite. It will prompt for confirmation before proceeding.
 
 
 </details>
