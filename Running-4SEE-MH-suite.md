@@ -270,10 +270,10 @@ On JASMIN, set up a folder on scratch to receive your data:
 mkdir -p /work/scratch-pw5/<jasmin-username>/nerc_4see
 ```
 
-Once a simulation has completed data can be transferred using the Globus CLI:
+Once a simulation has completed data can be transferred to the [JASMIN XFC](https://help.jasmin.ac.uk/docs/short-term-project-storage/xfc/) using the Globus CLI. First, initialise your xfc directory (`xfc init`) and use `xfc path` to find your xfc path. Then:
 
 ```
-globus transfer $a2c:/work/n02/n02/<archer2-username>/cylc-run/<suite-id>/runN/share/cycle/ $jdc:/work/scratch-pw5/<jasmin-username>/nerc_4see/YYYY/runN
+globus transfer $a2c:/work/n02/n02/<archer2-username>/cylc-run/<suite-id>/runN/share/cycle/ $jdc:<xfc path>/YYYY/runN
 ```
 > **Note:**
 > Approximately once per month you will be asked to authenticate your connections to both Archer2 and JASMIN. The command above will tell you if this is the case and you can simply follow the instructions when they appear. For example:
