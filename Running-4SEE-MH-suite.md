@@ -335,7 +335,7 @@ cylc tui <suite-id>/runNN
 <strong> 2) On system set up with Globus CLI </strong>
 
 ```
-globus transfer $a2c:/work/n02/n02/<archer-username>/cylc-run/<suite-id>/runNN/share/cycle/ $jdc:/work/scratch-pw5/<jasmin-username>/nerc_4see/YYYY/runNN
+globus transfer $a2c:/work/n02/n02/<archer-username>/cylc-run/<suite-id>/runNN/share/cycle/ $jdc:<xfc path>/YYYY/runNN
 ```
 
 <strong> 3) On JASMIN </strong>
