@@ -113,6 +113,20 @@ Additional arguments allow you to search for files belonging to all users of a g
                                   within.
 ```
 
+If `nlds stat -b` returns multiple transactions it may be necessary to add another argument (e.g. `-i ####`) to see the details of a unique transaction:
+
+```
+nlds stat -g nerc_4see -b putl_2015_run9 -i 7630
+```
+
+From here it is possible to identify the `transaction id` for a single transaction and then use something like:
+
+```
+nlds find -g nerc_4see -n 9d33402a-f3a7-43eb-9652-a398de11bd0d
+```
+
+to see which storage the individual files are stored on. 
+
 
 </details>
 
